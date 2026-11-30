@@ -1,0 +1,860 @@
+{
+ "_what": "G6: undeclared slowdowns at state lines, as G5 registered",
+ "_registration": "docs/phase-g-prereg.md at a8f7f58",
+ "_built_at_utc": "2026-11-30T181843Z",
+ "_window_local": [
+  "2026-10-28",
+  "2026-11-25"
+ ],
+ "_rules": {
+  "cell_deg": 0.00225,
+  "ratio": 0.5,
+  "min_pairs": 5,
+  "min_vehicles": 2,
+  "min_baseline_days": 5,
+  "cover_m": 300.0,
+  "near_m": 2000.0,
+  "far_m": 10000.0,
+  "line_tol_m": 250.0,
+  "min_group": 30,
+  "seed": 20240621,
+  "scatter_trials": 2000,
+  "shift_trials": 400,
+  "shift_km": [
+   3.0,
+   20.0
+  ]
+ },
+ "_implementation_choices": "(written 2026-11-30, before the run)\n\n  uptime        Stop condition 3 is measured from the heartbeat log alone.\n                An hour is collected when `roads-vehicles` logged at least\n                60 successful polls in it (it polls every 30 s, so half the\n                hour). A slot is a (local hour, day kind) pair; it can hold a\n                baseline when at least 5 of its window days were collected.\n                The study stops if, under any UTC offset the border feeds\n                use, fewer than half of the 48 slots can.\n  regime        Read from the registry's own lists. `selected` (keyless,\n                pollable) makes its states open. `excluded` for \"needs a\n                key\" makes them keyed unless already open. A keyless feed\n                excluded for another reason (\"url and registry disagree\")\n                is still \"a keyless feed in the registry\", so its state is\n                open; it was never polled, so it is blind for the whole\n                window and is open, unreliable. \"inactive\" and \"unknown\n                spec version\" rows decide nothing. Every other state: none.\n  blind         A feed is blind in a window cycle when its ledger outcome\n                is not `ok`. An open state is unreliable when every one of\n                its keyless feeds was blind in more than half of its window\n                cycles (never polled counts as always blind).\n  lines         The shared boundary of two states is the part of each one's\n                boundary within LINE_TOL_M of the other polygon (the\n                boundary set is generalised by at most 111 m a side). Open\n                with open is a control line; open with keyed or none is a\n                treatment line; closed with closed is not used. Distances\n                are planar in EPSG:5070 (CONUS Albers), whose scale error\n                over the footprint is under about 1 per cent.\n  state         A cell belongs to the state containing its centre. A centre\n                in no state (water, Canada, Mexico) is dropped and counted;\n                one inside two generalised polygons takes the first by FIPS.\n  ties          A cell equidistant from both kinds goes to control.\n  time          A cell-hour's UTC span comes from its feeds' offset table\n                (G4's FEED_STD_OFFSET_H and its daylight rule). A cell-hour\n                seen by feeds on two offsets takes the first in sort order.\n  geometry      \"Passes within 300 m\" is the published geometry as is. A\n                MultiPoint (begin and end points only) is its points; no\n                line is drawn between them.\n  feed area     A feed's bodies are searched only for cells within 50 km of\n                its registry state(s), for speed; a feed with no state\n                (CivicLink) is searched everywhere. Each feed's latest body\n                is checked for events outside that area, and the count is\n                in the artefact.\n  dates         A date that does not parse is missing. A missing start\n                means the event cannot be shown to have started: inactive.\n                A missing end, \"open-ended\", or mndot's rolling end\n                (decision C) means no end.\n  nulls         As air_discrepancy.nulls: two-sided, k counts trials with\n                |DiD| >= |observed|, reported as k of 401 with the observed\n                one included (k = 1 + such trials). Each null draws from its\n                own random.Random(20240621). The shift translates both line\n                sets by one vector; here the cells are moved by its negative,\n                which is the same geometry. Cells keep their true state.\n  on stop       When a stop condition holds, the artefact carries the counts\n                that triggered it and no share, difference or null.",
+ "_inputs_sha256": {
+  "wzdx_registry": "2fd9ac4b9098a6b509ce94472cbca35ad3bd526985000074c34769ddc08800cf",
+  "boundary_manifest": "671cd1ec089b9acbf629faa08fa8dda2048f716562bcf286035ed30f5e1d1e65",
+  "border_feeds": "6f5e82a079c2c0c67f85e500727864e1f841b1da70a4ba076eadf1d070465593",
+  "speeds_report": "58b635903f02938a3f8c6d5b14e1ca7c9784b8552b3fe36efcc5c62416713601"
+ },
+ "uptime": {
+  "rule": "an hour is collected with >= 60 ok polls of roads-vehicles; a (local hour, day kind) slot can hold a baseline with >= 5 collected window days; stop if under any feed offset fewer than half of 48 slots can",
+  "utc_hours_with_polls": 708,
+  "utc_hours_collected": 657,
+  "window_hours": 696,
+  "by_std_offset_h": {
+   "-8": {
+    "slots_able": 47,
+    "slots": 48,
+    "share_able": 0.9792,
+    "days_by_slot": {
+     "00-weekend": 8,
+     "00-weekday": 21,
+     "01-weekend": 8,
+     "01-weekday": 21,
+     "02-weekend": 8,
+     "02-weekday": 21,
+     "03-weekend": 8,
+     "03-weekday": 21,
+     "04-weekend": 8,
+     "04-weekday": 21,
+     "05-weekend": 8,
+     "05-weekday": 17,
+     "06-weekend": 8,
+     "06-weekday": 7,
+     "07-weekend": 8,
+     "07-weekday": 19,
+     "08-weekend": 8,
+     "08-weekday": 21,
+     "09-weekend": 8,
+     "09-weekday": 15,
+     "10-weekend": 8,
+     "10-weekday": 19,
+     "11-weekend": 8,
+     "11-weekday": 19,
+     "12-weekend": 8,
+     "12-weekday": 17,
+     "13-weekend": 8,
+     "13-weekday": 12,
+     "14-weekend": 8,
+     "14-weekday": 4,
+     "15-weekend": 8,
+     "15-weekday": 9,
+     "16-weekend": 8,
+     "16-weekday": 15,
+     "17-weekend": 8,
+     "17-weekday": 18,
+     "18-weekend": 8,
+     "18-weekday": 21,
+     "19-weekend": 8,
+     "19-weekday": 21,
+     "20-weekend": 8,
+     "20-weekday": 21,
+     "21-weekend": 8,
+     "21-weekday": 21,
+     "22-weekend": 8,
+     "22-weekday": 21,
+     "23-weekend": 8,
+     "23-weekday": 21
+    }
+   },
+   "-7": {
+    "slots_able": 47,
+    "slots": 48,
+    "share_able": 0.9792,
+    "days_by_slot": {
+     "00-weekend": 8,
+     "00-weekday": 21,
+     "01-weekend": 8,
+     "01-weekday": 21,
+     "02-weekend": 8,
+     "02-weekday": 21,
+     "03-weekend": 8,
+     "03-weekday": 21,
+     "04-weekend": 8,
+     "04-weekday": 21,
+     "05-weekend": 8,
+     "05-weekday": 21,
+     "06-weekend": 8,
+     "06-weekday": 17,
+     "07-weekend": 8,
+     "07-weekday": 7,
+     "08-weekend": 8,
+     "08-weekday": 19,
+     "09-weekend": 8,
+     "09-weekday": 21,
+     "10-weekend": 8,
+     "10-weekday": 15,
+     "11-weekend": 8,
+     "11-weekday": 19,
+     "12-weekend": 8,
+     "12-weekday": 19,
+     "13-weekend": 8,
+     "13-weekday": 17,
+     "14-weekend": 8,
+     "14-weekday": 12,
+     "15-weekend": 8,
+     "15-weekday": 4,
+     "16-weekend": 8,
+     "16-weekday": 9,
+     "17-weekend": 8,
+     "17-weekday": 15,
+     "18-weekend": 8,
+     "18-weekday": 18,
+     "19-weekend": 8,
+     "19-weekday": 21,
+     "20-weekend": 8,
+     "20-weekday": 21,
+     "21-weekend": 8,
+     "21-weekday": 21,
+     "22-weekend": 8,
+     "22-weekday": 21,
+     "23-weekend": 8,
+     "23-weekday": 21
+    }
+   },
+   "-6": {
+    "slots_able": 47,
+    "slots": 48,
+    "share_able": 0.9792,
+    "days_by_slot": {
+     "00-weekend": 8,
+     "00-weekday": 21,
+     "01-weekend": 8,
+     "01-weekday": 21,
+     "02-weekend": 8,
+     "02-weekday": 21,
+     "03-weekend": 8,
+     "03-weekday": 21,
+     "04-weekend": 8,
+     "04-weekday": 21,
+     "05-weekend": 8,
+     "05-weekday": 21,
+     "06-weekend": 8,
+     "06-weekday": 21,
+     "07-weekend": 8,
+     "07-weekday": 17,
+     "08-weekend": 8,
+     "08-weekday": 7,
+     "09-weekend": 8,
+     "09-weekday": 19,
+     "10-weekend": 8,
+     "10-weekday": 21,
+     "11-weekend": 8,
+     "11-weekday": 15,
+     "12-weekend": 8,
+     "12-weekday": 19,
+     "13-weekend": 8,
+     "13-weekday": 19,
+     "14-weekend": 8,
+     "14-weekday": 17,
+     "15-weekend": 8,
+     "15-weekday": 12,
+     "16-weekend": 8,
+     "16-weekday": 4,
+     "17-weekend": 8,
+     "17-weekday": 9,
+     "18-weekend": 8,
+     "18-weekday": 15,
+     "19-weekend": 8,
+     "19-weekday": 18,
+     "20-weekend": 8,
+     "20-weekday": 21,
+     "21-weekend": 8,
+     "21-weekday": 21,
+     "22-weekend": 8,
+     "22-weekday": 21,
+     "23-weekend": 8,
+     "23-weekday": 21
+    }
+   },
+   "-5": {
+    "slots_able": 47,
+    "slots": 48,
+    "share_able": 0.9792,
+    "days_by_slot": {
+     "00-weekend": 8,
+     "00-weekday": 21,
+     "01-weekend": 8,
+     "01-weekday": 21,
+     "02-weekend": 8,
+     "02-weekday": 21,
+     "03-weekend": 8,
+     "03-weekday": 21,
+     "04-weekend": 8,
+     "04-weekday": 21,
+     "05-weekend": 8,
+     "05-weekday": 21,
+     "06-weekend": 8,
+     "06-weekday": 21,
+     "07-weekend": 8,
+     "07-weekday": 21,
+     "08-weekend": 8,
+     "08-weekday": 17,
+     "09-weekend": 8,
+     "09-weekday": 7,
+     "10-weekend": 8,
+     "10-weekday": 19,
+     "11-weekend": 8,
+     "11-weekday": 21,
+     "12-weekend": 8,
+     "12-weekday": 15,
+     "13-weekend": 8,
+     "13-weekday": 19,
+     "14-weekend": 8,
+     "14-weekday": 19,
+     "15-weekend": 8,
+     "15-weekday": 17,
+     "16-weekend": 8,
+     "16-weekday": 12,
+     "17-weekend": 8,
+     "17-weekday": 4,
+     "18-weekend": 8,
+     "18-weekday": 9,
+     "19-weekend": 8,
+     "19-weekday": 15,
+     "20-weekend": 8,
+     "20-weekday": 18,
+     "21-weekend": 8,
+     "21-weekday": 21,
+     "22-weekend": 8,
+     "22-weekday": 21,
+     "23-weekend": 8,
+     "23-weekday": 21
+    }
+   }
+  },
+  "worst_share_able": 0.9792,
+  "stop": false
+ },
+ "regime": {
+  "24": "open",
+  "44": "none",
+  "16": "open",
+  "33": "open",
+  "06": "keyed",
+  "34": "open",
+  "45": "none",
+  "26": "keyed",
+  "05": "none",
+  "28": "open",
+  "29": "open",
+  "30": "none",
+  "20": "open",
+  "18": "open",
+  "46": "none",
+  "08": "keyed",
+  "42": "keyed",
+  "53": "open",
+  "22": "open",
+  "23": "open",
+  "36": "open",
+  "32": "none",
+  "50": "open",
+  "09": "none",
+  "10": "open",
+  "35": "open",
+  "37": "open",
+  "55": "open",
+  "41": "keyed",
+  "31": "none",
+  "13": "none",
+  "01": "none",
+  "49": "open",
+  "39": "keyed",
+  "40": "open",
+  "47": "none",
+  "56": "none",
+  "25": "keyed",
+  "51": "keyed",
+  "11": "none",
+  "19": "open",
+  "04": "open",
+  "48": "open",
+  "38": "open",
+  "21": "open",
+  "54": "none",
+  "12": "open",
+  "17": "keyed",
+  "27": "open"
+ },
+ "keyless_feeds": {
+  "04": [
+   "mcdot"
+  ],
+  "20": [
+   "kansas"
+  ],
+  "38": [
+   "nddot"
+  ],
+  "49": [
+   "udot"
+  ],
+  "37": [
+   "ncdot"
+  ],
+  "19": [
+   "idot"
+  ],
+  "36": [
+   "nysdot"
+  ],
+  "22": [
+   "ladotd"
+  ],
+  "27": [
+   "mndot"
+  ],
+  "16": [
+   "iddot"
+  ],
+  "33": [
+   "necdot"
+  ],
+  "50": [
+   "necdot"
+  ],
+  "23": [
+   "necdot"
+  ],
+  "18": [
+   "indot"
+  ],
+  "10": [
+   "dedot"
+  ],
+  "29": [
+   "modot",
+   "stcharlesco_v4"
+  ],
+  "24": [
+   "mdot"
+  ],
+  "53": [
+   "wsdot"
+  ],
+  "34": [
+   "njdot"
+  ],
+  "35": [
+   "nmdot"
+  ],
+  "21": [
+   "kytc"
+  ],
+  "28": [
+   "msdot"
+  ],
+  "55": [
+   "wisdot"
+  ],
+  "48": [
+   "austin"
+  ],
+  "40": [
+   "odot"
+  ],
+  "12": [
+   "fldot"
+  ]
+ },
+ "unreliable_open_states": {
+  "24": {
+   "mdot": 0.5317
+  },
+  "36": {
+   "nysdot": 1.0
+  },
+  "35": {
+   "nmdot": 1.0
+  },
+  "37": {
+   "ncdot": 1.0
+  },
+  "40": {
+   "odot": 1.0
+  },
+  "12": {
+   "fldot": 1.0
+  }
+ },
+ "line_pairs": {
+  "treatment": [
+   "04-06",
+   "04-08",
+   "04-32",
+   "10-42",
+   "12-01",
+   "12-13",
+   "16-30",
+   "16-32",
+   "16-41",
+   "16-56",
+   "18-17",
+   "18-26",
+   "18-39",
+   "19-17",
+   "19-31",
+   "19-46",
+   "20-08",
+   "20-31",
+   "21-17",
+   "21-39",
+   "21-47",
+   "21-51",
+   "21-54",
+   "22-05",
+   "24-11",
+   "24-42",
+   "24-51",
+   "24-54",
+   "27-26",
+   "27-46",
+   "28-01",
+   "28-05",
+   "28-47",
+   "29-05",
+   "29-17",
+   "29-31",
+   "29-47",
+   "33-25",
+   "34-42",
+   "35-08",
+   "36-09",
+   "36-25",
+   "36-42",
+   "36-44",
+   "37-13",
+   "37-45",
+   "37-47",
+   "37-51",
+   "38-30",
+   "38-46",
+   "40-05",
+   "40-08",
+   "48-05",
+   "49-08",
+   "49-32",
+   "49-56",
+   "50-25",
+   "53-41",
+   "55-17",
+   "55-26"
+  ],
+  "control": [
+   "04-35",
+   "04-49",
+   "10-24",
+   "10-34",
+   "16-49",
+   "16-53",
+   "18-21",
+   "19-27",
+   "19-29",
+   "19-55",
+   "20-29",
+   "20-40",
+   "21-18",
+   "21-29",
+   "22-28",
+   "22-48",
+   "23-33",
+   "24-10",
+   "27-19",
+   "27-38",
+   "27-55",
+   "28-22",
+   "29-19",
+   "29-20",
+   "29-21",
+   "29-40",
+   "33-23",
+   "33-50",
+   "34-10",
+   "34-36",
+   "35-04",
+   "35-40",
+   "35-48",
+   "35-49",
+   "36-34",
+   "36-50",
+   "38-27",
+   "40-20",
+   "40-29",
+   "40-35",
+   "40-48",
+   "48-22",
+   "48-35",
+   "48-40",
+   "49-04",
+   "49-16",
+   "49-35",
+   "50-33",
+   "50-36",
+   "53-16",
+   "55-19",
+   "55-27"
+  ]
+ },
+ "cells_with_pairs": 148244,
+ "cells_in_no_state": 53,
+ "cell_hours_in_window": 23741354,
+ "cell_hours_in_mask": 8063516,
+ "cell_hours_able_to_count": 7090257,
+ "excluded_no_baseline_by_group": {
+  "closed side": 10010057,
+  "treatment_far": 1401330,
+  "treatment_near": 297259,
+  "beyond 10 km": 3228851,
+  "control_far": 541945,
+  "control_near": 198267,
+  "no state": 129
+ },
+ "anomaly_cell_hours": 325530,
+ "anomaly_cell_hours_open_side": 104594,
+ "feed_area_check": {
+  "austin": {
+   "events": 3574,
+   "outside": 0
+  },
+  "dedot": {
+   "events": 43,
+   "outside": 0
+  },
+  "iddot": {
+   "events": 1097,
+   "outside": 0
+  },
+  "idot": {
+   "events": 622,
+   "outside": 0
+  },
+  "indot": {
+   "events": 792,
+   "outside": 0
+  },
+  "kansas": {
+   "events": 295,
+   "outside": 0
+  },
+  "kytc": {
+   "events": 164,
+   "outside": 0
+  },
+  "ladotd": {
+   "events": 29,
+   "outside": 0
+  },
+  "mcdot": {
+   "events": 2249,
+   "outside": 5
+  },
+  "mdot": {
+   "events": 151,
+   "outside": 0
+  },
+  "mndot": {
+   "events": 121,
+   "outside": 0
+  },
+  "modot": {
+   "events": 471,
+   "outside": 0
+  },
+  "msdot": {
+   "events": 106,
+   "outside": 0
+  },
+  "ncdot": {
+   "events": 6311,
+   "outside": 0
+  },
+  "nddot": {
+   "events": 24,
+   "outside": 0
+  },
+  "necdot": {
+   "events": 143,
+   "outside": 0
+  },
+  "njdot": {
+   "events": 594,
+   "outside": 0
+  },
+  "stcharlesco_v4": {
+   "events": 73,
+   "outside": 0
+  },
+  "udot": {
+   "events": 744,
+   "outside": 0
+  },
+  "wisdot": {
+   "events": 1785,
+   "outside": 0
+  },
+  "wsdot": {
+   "events": 386,
+   "outside": 0
+  }
+ },
+ "anomalies_by_group": {
+  "treatment_near": 7979,
+  "treatment_far": 30804,
+  "control_near": 1333,
+  "control_far": 9890
+ },
+ "stopped": [],
+ "groups": {
+  "treatment_near": {
+   "anomalies": 7979,
+   "undeclared": 7133,
+   "share": 0.8939716756485775
+  },
+  "treatment_far": {
+   "anomalies": 30804,
+   "undeclared": 28428,
+   "share": 0.9228671601090768
+  },
+  "control_near": {
+   "anomalies": 1333,
+   "undeclared": 1114,
+   "share": 0.8357089272318079
+  },
+  "control_far": {
+   "anomalies": 9890,
+   "undeclared": 8660,
+   "share": 0.8756319514661274
+  }
+ },
+ "did": 0.011027539773820205,
+ "nulls": {
+  "scattered": {
+   "trials": 2000,
+   "seed": 20240621,
+   "k": 457,
+   "of": 2001,
+   "p": 0.2283858070964518
+  },
+  "shift": {
+   "trials": 400,
+   "seed": 20240621,
+   "k": 370,
+   "of": 401,
+   "p": 0.9226932668329177,
+   "undefined_trials_counted_as_extreme": 0,
+   "shift_km": [
+    3.0,
+    20.0
+   ],
+   "first_vectors_m": [
+    [
+     9052,
+     8734
+    ],
+    [
+     3202,
+     -9686
+    ],
+    [
+     -11642,
+     -5224
+    ],
+    [
+     13697,
+     13204
+    ],
+    [
+     1040,
+     -5199
+    ]
+   ]
+  }
+ },
+ "sensitivity": {
+  "cover_150m": -0.0030561975545028153,
+  "cover_600m": 0.11469811476355207,
+  "one_hour_either_side": 0.012640681265360332,
+  "drop_open_unreliable": 0.06357003248991533,
+  "weekday_only": 0.019097133604310756,
+  "treatment_near_minus_far": -0.028895484460499277,
+  "control_near_minus_far": -0.03992302423431948
+ },
+ "sign_holds_under_registered_checks": false,
+ "closed_side_context": {
+  "near": {
+   "cell_hours_in_mask": 555668,
+   "anomalies": 19062,
+   "rate": 0.03430465673747633
+  },
+  "far": {
+   "cell_hours_in_mask": 2402215,
+   "anomalies": 90594,
+   "rate": 0.03771269432586176
+  }
+ },
+ "verdict": "refuted: it does not survive the displaced-boundary null",
+ "blind_shares": {
+  "mcdot": {
+   "cycles": 3927,
+   "blind": 479,
+   "share": 0.122
+  },
+  "kansas": {
+   "cycles": 3927,
+   "blind": 554,
+   "share": 0.1411
+  },
+  "nddot": {
+   "cycles": 3927,
+   "blind": 478,
+   "share": 0.1217
+  },
+  "udot": {
+   "cycles": 3927,
+   "blind": 479,
+   "share": 0.122
+  },
+  "ncdot": {
+   "cycles": 3927,
+   "blind": 3927,
+   "share": 1.0
+  },
+  "idot": {
+   "cycles": 3927,
+   "blind": 481,
+   "share": 0.1225
+  },
+  "hidot": {
+   "cycles": 3927,
+   "blind": 481,
+   "share": 0.1225
+  },
+  "nysdot": {
+   "cycles": 3927,
+   "blind": 3927,
+   "share": 1.0
+  },
+  "ladotd": {
+   "cycles": 3927,
+   "blind": 479,
+   "share": 0.122
+  },
+  "mndot": {
+   "cycles": 3927,
+   "blind": 519,
+   "share": 0.1322
+  },
+  "iddot": {
+   "cycles": 3927,
+   "blind": 479,
+   "share": 0.122
+  },
+  "necdot": {
+   "cycles": 3927,
+   "blind": 482,
+   "share": 0.1227
+  },
+  "CivicLink_CrewCast": {
+   "cycles": 3927,
+   "blind": 496,
+   "share": 0.1263
+  },
+  "indot": {
+   "cycles": 3927,
+   "blind": 493,
+   "share": 0.1255
+  },
+  "dedot": {
+   "cycles": 3927,
+   "blind": 480,
+   "share": 0.1222
+  },
+  "stcharlesco_v4": {
+   "cycles": 3927,
+   "blind": 480,
+   "share": 0.1222
+  },
+  "mdot": {
+   "cycles": 3927,
+   "blind": 2088,
+   "share": 0.5317
+  },
+  "modot": {
+   "cycles": 3927,
+   "blind": 484,
+   "share": 0.1232
+  },
+  "wsdot": {
+   "cycles": 3927,
+   "blind": 503,
+   "share": 0.1281
+  },
+  "njdot": {
+   "cycles": 3927,
+   "blind": 492,
+   "share": 0.1253
+  },
+  "nmdot": {
+   "cycles": 3927,
+   "blind": 3927,
+   "share": 1.0
+  },
+  "kytc": {
+   "cycles": 3927,
+   "blind": 481,
+   "share": 0.1225
+  },
+  "msdot": {
+   "cycles": 3927,
+   "blind": 499,
+   "share": 0.1271
+  },
+  "wisdot": {
+   "cycles": 3927,
+   "blind": 487,
+   "share": 0.124
+  },
+  "austin": {
+   "cycles": 3927,
+   "blind": 493,
+   "share": 0.1255
+  }
+ }
+}

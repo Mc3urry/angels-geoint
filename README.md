@@ -27,6 +27,17 @@ what the subject admitted.
 
 **No. And the control is what makes that a measurement rather than a shrug.**
 
+The answer is no in all three domains, each decided by the same
+displaced-boundary null:
+
+- **at sea:** below;
+- **in the air:** refuted at 8 and 33 days, in
+  [the air domain](#the-air-domain-and-why-its-null-is-worth-more);
+- **on land:** refuted on 2026-11-30, in
+  [Land](#land-whether-agencies-declare-their-disruption).
+
+The sea result first.
+
 Twelve Sentinel-1 passes (S1A, relative orbit 106, 2024-04-10 to 2024-12-30,
 every 24 days) yield **1,107 unexplained returns**, of which **1,054** sit in
 water where AIS reception is measured as *heard*. Counted per km² of
@@ -134,10 +145,10 @@ account, so collection survives logoff and reboot:
 | `roads-wzdx` | declared work zones, 25 keyless WZDx feeds | 10 min poll |
 | `roads-vehicles` | transit positions, the 38 G2b border feeds | 30 s poll |
 
-The sea questions and the air questions are answered, so from 2026-11-06
-only the two road collectors, plus `air` and `conus` (which feed the
-viewers' aircraft at no OpenSky cost), are kept running. The land window
-closes on 2026-11-25.
+All three questions are answered. The sea collectors stopped on
+2026-11-06 and the two road collectors on 2026-11-30, after the land window
+closed. Only `air` and `conus` run, because they feed the viewers' aircraft
+at no OpenSky cost.
 
 Live AIS is written in **`ais.COLUMNS`**, the MarineCadastre bulk schema, so
 everything the retrospective analysis does — clipping, the reception grid, the
@@ -313,7 +324,7 @@ About 1,300 tests, and three of them decide whether the rest mean anything:
 
 ## Status
 
-As of 2026-11-06:
+As of 2026-11-30:
 
 | Phase | | |
 |---|---|---|
@@ -323,15 +334,14 @@ As of 2026-11-06:
 | 3 | Boundary analysis over 12 passes | **done: no, see above** |
 | 4 | Live multi-domain viewer, continuous collection | done |
 | F | Air at the ADS-B obligation boundary | **done: refuted at 8 and 33 days** |
-| G | Land: undeclared disruption at state lines | **pre-registered; collecting until 2026-11-25** |
+| G | Land: undeclared disruption at state lines | **done: refuted, run once 2026-11-30** |
 | — | Two viewers, 2D and 3D, with the same layers | done |
 | 6 | Inversion classifier, chronolocation | scoped, not built |
 
-**Where the project stands.** The sea and air answers are final and
-reproduce. Land is built and pre-registered, and its result is computed
-once, after the window closes, by the registered rule. It is reported
-whichever way it falls. The writing draws on FINDINGS and
-`docs/reporting-defects.md`.
+**Where the project stands.** All three answers are in, and all three are
+no. The sea and air answers reproduce. Land was run once, on 2026-11-30, by
+the rule registered on 2026-11-06, and is reported below as it fell. The
+writing draws on FINDINGS and `docs/reporting-defects.md`.
 
 ## Running the tests
 
@@ -535,10 +545,63 @@ figure existed:
 - **Stop conditions:** fewer than 30 anomaly cell-hours in any group, or no
   control lines. Either is reported as a finding, not loosened.
 
-The pipeline is built and tested. G1 to G4 cover the work-zone collector
-with its change ledger, the border-feed selection, the vehicle collector,
-the observation mask and road speeds. G6, the comparison, is written after
-registration and run once.
+G1 to G4 are the work-zone collector with its change ledger, the
+border-feed selection, the vehicle collector, the observation mask and road
+speeds. G6 (`scripts/road_discrepancy.py`) is the comparison. It was
+committed before its one run, and every choice it makes where the
+registration is silent is listed in it and copied into the result.
+
+### The answer on land: no (G6, run once on 2026-11-30)
+
+Stop condition 3 was checked first, from the collector's heartbeat log:
+47 of the 48 (local hour, day kind) slots could hold a baseline, so the
+study went ahead. 23.7 million cell-hours had speed pairs in the window,
+and 8.06 million were in the mask. That gave 325,530 anomaly cell-hours,
+104,594 of them in open states. No group fell under the floor of 30.
+
+| group | anomaly cell-hours | undeclared | share |
+|---|---:|---:|---:|
+| treatment, near (0–2 km) | 7,979 | 7,133 | 0.894 |
+| treatment, far (2–10 km) | 30,804 | 28,428 | 0.923 |
+| control, near | 1,333 | 1,114 | 0.836 |
+| control, far | 9,890 | 8,660 | 0.876 |
+
+**The difference in differences is +0.011, and 370 of 401 displaced
+boundaries match or exceed it (shift *p* = 0.92).** The scattered null gives
+457 of 2,001. Near minus far is *negative* at both kinds of line (−0.029 at
+treatment lines, −0.040 at control lines). Agencies that publish declare
+slightly more of the slowdowns close to any state line than those 2 to
+10 km away. They do so no less where the neighbour stops publishing.
+
+H1 is refuted on two registered grounds. It fails the displaced-boundary
+null, and its sign reverses when the covering distance is 150 m (−0.003).
+The other sensitivity checks are reported and not promoted:
+
+- 600 m: +0.115;
+- one hour either side: +0.013;
+- weekday only: +0.019;
+- dropping the open but unreliable states: +0.064.
+
+The unreliable states are New York, North Carolina and New Mexico, whose
+feeds failed every poll in the window, and Maryland, whose feed failed 53%
+of them.
+
+In the three tiers the registration set:
+
+- **Observed:** 84 to 92 per cent of the slowdowns in open states had no
+  work zone declared within 300 m. That level is not a measure of
+  non-cooperation. WZDx declares work zones, and most slowdowns are traffic,
+  not roadworks. Only the change in the share across a line was ever tested.
+- **Associated:** no. The difference is what displaced boundaries produce.
+- **Attributed:** never asserted from this design, and here there is nothing
+  to attribute.
+
+On the closed side of treatment lines, the anomaly rate was 3.4 per cent of
+cell-hours in the mask within 2 km and 3.8 per cent at 2 to 10 km. That is
+context only. No agency is described here as required to publish WZDx;
+those that do not are not taking part in a voluntary standard.
+
+The result is `data/events/road-discrepancy-2026-11-30T181843Z.json`.
 
 ## Scope
 
