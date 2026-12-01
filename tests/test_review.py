@@ -163,17 +163,17 @@ def test_rounds_are_ordered_by_round_not_by_filename():
     """
     from pathlib import Path
 
-    names = ["labels-review-joshua-02.jsonl", "labels-review-joshua.jsonl",
-             "labels-review-joshua-10.jsonl"]
+    names = ["labels-review-reader-02.jsonl", "labels-review-reader.jsonl",
+             "labels-review-reader-10.jsonl"]
 
     def round_of(path):
         tail = path.stem.rsplit("-", 1)[-1]
         return int(tail) if tail.isdigit() else 1
 
     ordered = [p.name for p in sorted(map(Path, names), key=round_of)]
-    assert ordered == ["labels-review-joshua.jsonl",
-                       "labels-review-joshua-02.jsonl",
-                       "labels-review-joshua-10.jsonl"]
+    assert ordered == ["labels-review-reader.jsonl",
+                       "labels-review-reader-02.jsonl",
+                       "labels-review-reader-10.jsonl"]
     assert sorted(names)[0] != ordered[0], "plain sort must differ, or this test is vacuous"
 
 

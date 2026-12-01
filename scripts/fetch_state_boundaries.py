@@ -45,7 +45,7 @@ returns that is neither fetched nor named is a refusal, not a silent gap --
 the selection would otherwise report "one state" for a feed whose neighbour
 simply was not downloaded. Mechanism G.
 
-Runs on the user's machine. The Census host refuses the agent's proxy.
+Runs on the collecting machine. The Census host refuses some proxies.
 """
 
 from __future__ import annotations
@@ -74,8 +74,7 @@ from angels.config import REFERENCE
 
 SERVICE = ("https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/"
            "State_County/MapServer/0/query")
-USER_AGENT = ("angels-geoint/0.1 (senior capstone, GIS; contact via "
-              "github.com/Mc3urry/angels-geoint)")
+USER_AGENT = "angels-geoint/0.1 (research; non-commercial)"
 OUT_DIR = REFERENCE / "roads" / "states-generalised"
 TIMEOUT_S = 120.0
 CAP_BYTES = 128 * 1024 * 1024

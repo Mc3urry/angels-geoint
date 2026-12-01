@@ -49,7 +49,7 @@ layer stays the mask's record, and every run probes one of the layer's old
 links and records the answer. A self-published record that nobody checks is
 this project's subject; here it is the state's own map of its own cameras.
 
-**But the viewer can watch them, from CHART (2026-10-27, Joshua).** The Land
+**But the viewer can watch them, from CHART (2026-10-27).** The Land
 tab has a Cameras sub-tab that plays a camera in CHART's own player, from
 CHART's servers. So the links are also written to `camera-streams.json`,
 which `.gitignore` leaves untracked. It stays on this machine and is never
@@ -91,8 +91,7 @@ from angels.config import REFERENCE
 from scripts.probe_road_feeds import body_credential
 
 OUT_DIR = REFERENCE / "roads" / "g3"
-USER_AGENT = ("angels-geoint/0.1 (senior capstone, GIS; contact via "
-              "github.com/Mc3urry/angels-geoint)")
+USER_AGENT = "angels-geoint/0.1 (research; non-commercial)"
 TIMEOUT_S = 60.0
 CAP_BYTES = 64 * 1024 * 1024
 PAGE_SIZE = 500          # under the camera layer's 550; the same for both

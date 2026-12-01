@@ -34,7 +34,7 @@ Two separate questions, and the second is the one nobody thinks to ask.
 WHAT IT DELIBERATELY DOES NOT DO
 
 It does not print the API key, or any part of it. It reports length only.
-This output is exactly the sort of thing that gets pasted into a chat.
+This output is exactly the sort of thing that gets pasted into a message.
 
 It also does not call the final number "the vessels in the study area". It is
 the vessels that TRANSMITTED during the listening window and were received by

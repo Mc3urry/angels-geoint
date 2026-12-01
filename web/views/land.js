@@ -5,7 +5,7 @@
 // FROM THE SAME API AS THE 3D VIEW, 2026-11-02. Land in this viewer used to
 // read only what the border collectors wrote (/land/vehicles, and CHART's
 // cameras through /land/cameras), while the 3D view had the whole country.
-// Joshua asked that every source work in both, so this layer now reads the
+// Every source was to work in both, so this layer now reads the
 // routes the 3D view reads, and each is its own toggle while Land is on:
 //
 //   Transit   /vehicles/us      every keyless and keyed US feed, the 38

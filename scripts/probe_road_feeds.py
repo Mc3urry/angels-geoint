@@ -104,7 +104,7 @@ OUT_DIR = ROOT / "data" / "reference" / "roads"
 
 CAP_BYTES = 2 * 1024 * 1024
 TIMEOUT_S = 30.0
-UA = "ANGELS-capstone-probe/1 (+github.com/Mc3urry) python-urllib"
+UA = "ANGELS-probe/1 python-urllib"
 
 # Endpoints that need no credential. `why` is the column of the Phase G
 # architecture this feed belongs to, so the report says what each one is for.
@@ -267,7 +267,7 @@ def type_name(v: object) -> str:
     Reported instead of the value for everything except short scalars,
     because the point of this script is the schema and because a feed can
     carry a plate number, a driver name or a credential in a field nobody
-    expected. A type is safe to paste into a chat; a value is not.
+    expected. A type is safe to paste into a message; a value is not.
     """
     if v is None:
         return "null"

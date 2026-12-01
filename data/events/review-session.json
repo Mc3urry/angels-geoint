@@ -1,12 +1,12 @@
 {
- "who": "joshua",
+ "who": "reader",
  "n": 57,
  "seed": 20260927,
  "drawn_at": "2026-09-28T14:18:59+00:00",
  "population": 147,
  "labels_sha256": "7ba449d5a6f82c7ca60e0215a7c224fbb9b1fe8042be8a49aeecbbc327172967",
  "method": "simple random without replacement; NOT stratified, so the subset's marginal distribution matches the population and the agreement estimate is unbiased",
- "out": "labels-review-joshua-02.jsonl",
+ "out": "labels-review-reader-02.jsonl",
  "protocol": [
   "Read each chip and give one verdict: vessel, fixed, clutter, ambiguous.",
   "vessel   = a compact bright cluster at the crosshair, separable from speckle, with a coherent shape.",

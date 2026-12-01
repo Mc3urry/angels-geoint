@@ -8,7 +8,7 @@ read by any analysis script. They are on the map to orient, the way the
 reference project (God's Eye View) uses them. Every payload says so.
 
 Earthquakes, wildfire perimeters and weather radar were here until
-2026-10-28, when Joshua asked for them to go.
+2026-10-28, when they were asked to go.
 
 The ALPR layer is shown under the viewer-only scope exception (README,
 "Scope"). It shows where licence-plate cameras are mapped, from public

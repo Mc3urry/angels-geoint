@@ -11,7 +11,7 @@
 //     are gone when it is closed.
 //   * Polling only while a layer is on and the tab is visible.
 //
-// 2026-10-28, second pass, at Joshua's request: the same look as the 2D
+// 2026-10-28, second pass, on request: the same look as the 2D
 // viewer (its stylesheet, its card, its colours), the simulated sensor
 // looks removed, and a layer list cut to what is used.
 

@@ -39,7 +39,7 @@ router = APIRouter(prefix="/geo", tags=["geo"])
 TOMTOM_ENV = "TOMTOM_API_KEY"
 TOMTOM = "https://api.tomtom.com/search/2/search/{q}.json"
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
-UA = "angels-geoint/0.1 (senior GIS capstone; github.com/Mc3urry/angels-geoint)"
+UA = "angels-geoint/0.1 (research; non-commercial)"
 LIMIT = 6
 TTL_S = 24 * 3600
 _CACHE_MAX = 1000

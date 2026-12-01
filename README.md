@@ -17,7 +17,7 @@ the sensor cannot say what.
 ![Air: refuted](https://img.shields.io/badge/air-refuted-555)
 ![Land: refuted](https://img.shields.io/badge/land-refuted-555)
 
-A senior GIS capstone. Sentinel-1 radar, MLAT receivers and transit buses
+Sentinel-1 radar, MLAT receivers and transit buses
 are set against what ships, aircraft and road agencies say about
 themselves, at the lines where the rules change.
 
@@ -525,7 +525,7 @@ reach a browser.
 
 ## Reproducing the result
 
-The point of a capstone is that someone can check it, so the four small files
+The point of a result is that someone can check it, so the four small files
 the conclusion rests on and the per-scene record of what was searched are in
 version control — 118 files, about 2 MB in git. The 56 GB of Sentinel-1
 scenes and the 3.2 GB of reference AIS are not, and never will be.

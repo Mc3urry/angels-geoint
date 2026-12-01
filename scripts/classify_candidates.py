@@ -154,7 +154,7 @@ def load_features(path: Path) -> list[dict]:
 def load_labels(path: Path) -> dict[tuple[float, float], str]:
     """Last verdict per chip, keyed by rounded position.
 
-    The log is append-only and last-write-wins per key, so a verdict Joshua
+    The log is append-only and last-write-wins per key, so a verdict a human
     makes later silently supersedes the machine read without anything being
     deleted. This reads whatever is current.
     """

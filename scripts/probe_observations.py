@@ -201,8 +201,7 @@ def fetch(client: httpx.Client, name: str, lat: float, lon: float,
                               nm=int(math.ceil(nm)))
         try:
             r = client.get(url, timeout=20.0, headers={
-                "User-Agent": "ANGELS/0.1 (academic research; "
-                              "github.com/mcculleyjoshua)",
+                "User-Agent": "ANGELS/0.1 (research; non-commercial)",
                 "Accept": "application/json",
             })
             if r.status_code != 200:

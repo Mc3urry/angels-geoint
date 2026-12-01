@@ -54,7 +54,7 @@ partial line read as a whole line moves every band assignment.
 
 IF EVERY SOURCE FAILS
 
-The script prints what to download by hand and where to put it. A capstone
+The script prints what to download by hand and where to put it. A project
 that cannot reproduce its own boundary layer is not reproducible, so the
 manual path is documented rather than assumed away.
 """

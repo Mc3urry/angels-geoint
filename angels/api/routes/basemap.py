@@ -4,7 +4,7 @@
     GET /basemap/carto/{style}/{z}/{x}/{y}.png   one tile, fetched with the key
 
 CARTO's raster tiles started to need a key in 2026, and an unkeyed request
-answers with a tile that says "API KEY REQUIRED" across it (Joshua,
+answers with a tile that says "API KEY REQUIRED" across it (seen
 2026-10-28). CARTO takes the key only as a `?key=` query parameter, and this
 project keeps credentials out of URLs a browser can see (config.py, the
 WMATA note): a key in the page's tile URLs would be in every devtools
@@ -35,7 +35,7 @@ router = APIRouter(prefix="/basemap", tags=["basemap"])
 STYLES = {"light_all", "light_nolabels", "dark_all"}
 MAX_Z = 20
 TIMEOUT_S = 20.0
-UA = "angels-geoint/0.1 (senior capstone, GIS)"
+UA = "angels-geoint/0.1 (research; non-commercial)"
 # The key may be restricted to referers; these requests come from the same
 # machine the key was registered for, and say so.
 REFERER = "http://localhost:8000/"

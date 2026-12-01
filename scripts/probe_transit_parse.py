@@ -70,7 +70,7 @@ from angels.config import REFERENCE, WMATA_API_KEY, WMATA_KEY_HEADER
 from scripts.probe_transit_feed import FEEDS, POLLABLE_FEEDS
 
 OUT_DIR = REFERENCE / "roads"
-UA = "ANGELS-capstone/1 (+github.com/Mc3urry) python-urllib"
+UA = "ANGELS/1 python-urllib"
 TIMEOUT_S = 30.0
 SECONDS_PER_DAY = 86_400
 

@@ -97,8 +97,7 @@ from angels.config import REFERENCE
 
 SERVICE = ("https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/"
            "State_County/MapServer/0/query")
-USER_AGENT = ("angels-geoint/0.1 (senior capstone, GIS; contact via "
-              "github.com/Mc3urry/angels-geoint)")
+USER_AGENT = "angels-geoint/0.1 (research; non-commercial)"
 TIMEOUT_S = 90.0
 CAP_BYTES = 128 * 1024 * 1024
 

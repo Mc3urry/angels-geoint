@@ -85,7 +85,7 @@ SWIFTLY_LOG = INTERIM / "transit" / "swiftly-requests.json"
 # refuses it (401 or 403) is asked again after six hours, not every turn,
 # so refusals do not spend the budget the granted agencies need.
 SWIFTLY_DENIED_S = 6 * 3600.0
-UA = "angels-geoint/0.1 (senior capstone, GIS; viewer only, nothing stored)"
+UA = "angels-geoint/0.1 (research; viewer only, nothing stored)"
 AMTRAKER = "https://api.amtraker.com/v3/trains"
 COMPASS = {"N": 0, "NE": 45, "E": 90, "SE": 135, "S": 180, "SW": 225, "W": 270, "NW": 315}
 

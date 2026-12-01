@@ -95,7 +95,7 @@ TRANSIT_URL = "https://files.mobilitydatabase.org/feeds_v2.csv"
 # comfortably above any plausible growth and still refuses a runaway.
 MAX_BYTES = 32 * 1024 * 1024
 TIMEOUT_S = 60.0
-UA = "ANGELS-capstone/1 (+github.com/Mc3urry) python-urllib"
+UA = "ANGELS/1 python-urllib"
 
 # -- the vocabularies, which are the selection rules ------------------------
 

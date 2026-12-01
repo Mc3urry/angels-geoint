@@ -89,7 +89,7 @@ except ModuleNotFoundError as _e:          # pragma: no cover - import plumbing
 from angels.config import REFERENCE, WMATA_API_KEY, WMATA_KEY_HEADER
 
 OUT_DIR = REFERENCE / "roads"
-UA = "ANGELS-capstone/1 (+github.com/Mc3urry) python-urllib"
+UA = "ANGELS/1 python-urllib"
 TIMEOUT_S = 30.0
 MAX_BYTES = 16 * 1024 * 1024
 

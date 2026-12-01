@@ -181,8 +181,7 @@ INTERVAL_BAND_S = (300.0, 900.0)
 CAP_BYTES = 64 * 1024 * 1024
 
 TIMEOUT_S = 30.0
-USER_AGENT = ("angels-geoint/0.1 (senior capstone, GIS; contact via "
-              "github.com/Mc3urry/angels-geoint)")
+USER_AGENT = "angels-geoint/0.1 (research; non-commercial)"
 
 # WZDx 4.x then 3.x. Order matters only for which name is recorded first;
 # both are tried and the answering key is reported either way.
@@ -420,7 +419,7 @@ def digest(body: bytes) -> str:
     return hashlib.sha256(body).hexdigest()
 
 
-# THE CONTENT DIGEST, VERSION 2. 2026-10-27, decided by Joshua (A + B).
+# THE CONTENT DIGEST, VERSION 2. 2026-10-27, decided A + B.
 #
 # Version 1 hashed every feature exactly as sent. Three days of ledger showed
 # two ways that reports change where no road did:
@@ -440,7 +439,7 @@ def digest(body: bytes) -> str:
 # its digest, so the ledger before and after the change can be told apart.
 CONTENT_DIGEST_VERSION = 3
 
-# VERSION 3, 2026-11-06, decided by Joshua (C).
+# VERSION 3, 2026-11-06, decided C.
 #
 #   C. mndot gives an open-ended event an `end_date` of "now plus about 3.8
 #      years" (2030-08-16T14:50:17Z, then 15:58:51Z an hour later): a
@@ -1013,7 +1012,7 @@ def body_path(root: Path, feed: str, when: datetime, sha: str) -> Path:
     This is the 2026-10-02 decision verbatim, one directory over: the probe
     wrote `probe-<date>.json`, three runs the same afternoon wrote one
     filename, and the file on disk held one endpoint while the other two
-    survived only in a chat transcript. The resolution was raised to the
+    survived only in a session log. The resolution was raised to the
     second then. Raising a resolution is a guard specified by the symptom in
     front of you, which is mechanism N, and this is what the next instance of
     it looks like.

@@ -92,7 +92,7 @@ function landErrorPanel(err) {
     return `
       <div class="livebar off"><span class="dot"></span>API offline</div>
       <h2 class="errh">Cannot reach the API</h2>
-      <pre class="cmd">cd C:\\Users\\mccul\\angels-geoint
+      <pre class="cmd">cd C:\\path\\to\\angels-geoint
 uvicorn angels.api.main:app --reload</pre>`;
   }
   return `
@@ -113,7 +113,7 @@ function errorPanel(err) {
       <h2 class="errh">Cannot reach the API</h2>
       <p class="meta">Nothing is listening on port 8000.</p>
       <p class="meta">Start it in its own terminal:</p>
-      <pre class="cmd">cd C:\\Users\\mccul\\angels-geoint
+      <pre class="cmd">cd C:\\path\\to\\angels-geoint
 uvicorn angels.api.main:app --reload</pre>
       <p class="empty">The map keeps the contacts it already has,
       dead-reckoned forward, until they go stale.</p>`;

@@ -37,7 +37,7 @@ from angels.core import land
 
 router = APIRouter(prefix="/cameras", tags=["cameras"])
 
-UA = "angels-geoint/0.1 (senior capstone, GIS; viewer only, nothing stored)"
+UA = "angels-geoint/0.1 (research; viewer only, nothing stored)"
 TIMEOUT_S = 25.0
 TTL_S = 15 * 60
 WORKERS = 16

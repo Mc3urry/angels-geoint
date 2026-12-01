@@ -39,7 +39,7 @@ from angels.core import land
 
 router = APIRouter(prefix="/roads", tags=["roads"])
 
-UA = "angels-geoint/0.1 (senior capstone, GIS; viewer only, nothing stored)"
+UA = "angels-geoint/0.1 (research; viewer only, nothing stored)"
 TIMEOUT_S = 30.0
 TTL_S = 5 * 60
 RETRY_S = 2 * 60
@@ -76,7 +76,7 @@ class StayOnHub(urllib.request.HTTPRedirectHandler):
 
     The password manager alone is not enough: on Windows' Python it matched
     http://hub/ to a login given for https://hub/ (2026-11-07, the test
-    suite on Joshua's machine), so a redirect to plain http would have sent
+    suite on the Windows machine), so a redirect to plain http would have sent
     the login unencrypted. A redirect anywhere but the same https origin is
     refused before any request is made."""
 

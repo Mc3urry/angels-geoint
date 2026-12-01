@@ -306,7 +306,7 @@ cycle after `roads-wzdx` restarts, and is recorded in the ledger.
 
 ---
 
-## DECISIONS TAKEN BEFORE REGISTRATION (Joshua, 2026-11-06)
+## DECISIONS TAKEN BEFORE REGISTRATION (2026-11-06)
 
 - **C. mndot's rolling end date.** An `end_date` more than three years
   after the event's own start is read as "no end", for `mndot` only

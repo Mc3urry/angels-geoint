@@ -29,7 +29,7 @@ Activate it in every terminal before touching this project.
 environment was active. It was this one:
 
 ```
-base  *  C:\Users\mccul\AppData\Local\Programs\ArcGIS\Pro\bin\Python
+base  *  C:\Users\<you>\AppData\Local\Programs\ArcGIS\Pro\bin\Python
 ```
 
 ArcGIS Pro's conda **root**. Until that moment it contained only Esri's
@@ -41,7 +41,7 @@ Python 3.14 (free-threaded), NumPy 2.5, MKL, GDAL and PROJ.
 Pro does not run from the root. It runs from a separate environment:
 
 ```
-arcgispro-py3  C:\Users\mccul\...\Pro\bin\Python\envs\arcgispro-py3
+arcgispro-py3  C:\Users\<you>\...\Pro\bin\Python\envs\arcgispro-py3
 ```
 
 Different prefix, untouched by the transaction. `conda list --revisions`

@@ -1,7 +1,7 @@
 """Draw a blind subset for a second reader, and pre-register the analysis.
 
-    python scripts/draw_review.py --who joshua --n 40
-    python scripts/draw_review.py --who joshua --n 40 --dry-run
+    python scripts/draw_review.py --who reader --n 40
+    python scripts/draw_review.py --who reader --n 40 --dry-run
 
 WHY THIS EXISTS
 
@@ -12,7 +12,7 @@ same reader can fix it.
 
 Re-reading all 147 would not fix it either -- it would replace one solo read
 with another. What fixes it is a SECOND reader on a subset, and a published
-agreement rate. "An AI labelled my data" becomes "the labelling was validated
+agreement rate. "One reader labelled the data" becomes "the labelling was validated
 by a second reader at kappa = x, and here are the disagreements", which is a
 stronger methods claim than a solo read of any size.
 

@@ -17,7 +17,7 @@ and never reaches the browser, a response or an error message (the CARTO
 rule, routes/basemap.py). A tile is kept for two minutes: flow is updated
 about once a minute upstream, and panning back should not spend the quota.
 
-SHARPER AND WIDER, 2026-11-07. Joshua found the lines thin, faint and
+SHARPER AND WIDER, 2026-11-07. The lines were found thin, faint and
 blurry. TomTom's `relative0` style takes no `thickness` parameter, so the
 width is changed here: each tile is asked for at 512 px (the same z/x/y,
 twice the pixels, so it stays sharp on a high-resolution screen and when the
@@ -90,7 +90,7 @@ def widen(png: bytes, px: int = WIDEN_PX) -> bytes | None:
 
 
 def _get(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "angels-geoint/0.1 (senior capstone)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "angels-geoint/0.1 (research; non-commercial)"})
     with urllib.request.urlopen(req, timeout=20) as r:
         return r.read(4 * 1024 * 1024)
 

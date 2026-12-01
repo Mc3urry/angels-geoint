@@ -32,8 +32,7 @@ from angels.core import context as ctx
 
 router = APIRouter(prefix="/context", tags=["context"])
 
-UA = ("angels-geoint/0.1 (senior capstone, GIS; contact via "
-      "github.com/Mc3urry/angels-geoint)")
+UA = "angels-geoint/0.1 (research; non-commercial)"
 TIMEOUT_S = 30.0
 OVERPASS_TIMEOUT_S = 260.0
 

@@ -345,7 +345,7 @@ function roundRect(g, x, y, w, h, r) {
 // -- colour ------------------------------------------------------------------
 
 // ONE PALETTE FOR BOTH VIEWS (2026-10-28). The 3D view first had its own,
-// brighter colours; Joshua asked for it to match the 2D viewer, so the
+// brighter colours; it was asked to match the 2D viewer, so the
 // ramps and group colours below are the 2D viewer's own (views/live.js
 // ALT_COLOR, views/vessels.js GROUPS) and a contact is the same colour in
 // both. Aircraft are drawn the 2D way too: a white plane on a solid disc

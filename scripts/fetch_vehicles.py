@@ -132,8 +132,7 @@ TIMEOUT_S = 20.0
 MAX_WORKERS = 12
 CAP_BYTES = 32 * 1024 * 1024
 
-USER_AGENT = ("angels-geoint/0.1 (senior capstone, GIS; contact via "
-              "github.com/Mc3urry/angels-geoint)")
+USER_AGENT = "angels-geoint/0.1 (research; non-commercial)"
 
 # host -> (header name, the config attribute holding its value). Looked up at
 # call time, so a test can see that a missing key is refused without a key

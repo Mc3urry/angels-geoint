@@ -3,7 +3,7 @@
 WHAT THIS CATCHES, AND WHAT IT CANNOT
 
 On this machine `python` is ArcGIS Pro's 3.14t. The project lives in
-C:\\Users\\mccul\\envs\\angels. Scripts handle that themselves -- see
+a conda env (envs\\angels). Scripts handle that themselves -- see
 scripts/_bootstrap.py, which re-runs them under the right interpreter -- but
 pytest has no such hook, so a bare `python -m pytest` has two ways to go
 wrong:

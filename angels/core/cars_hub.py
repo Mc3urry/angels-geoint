@@ -1,7 +1,7 @@
 """Road events from the CARS program's North American Hub, for the viewers.
 
 ACCESS (2026-11-06). Castle Rock Associates, which runs the CARS 511
-systems, gave Joshua one login for the hubs of Iowa, Indiana, Kansas,
+systems, gave this project one login for the hubs of Iowa, Indiana, Kansas,
 Minnesota and Nebraska (and SANDAG, whose feeds are empty "until a new data
 source is available"). The login is in .env as CARS_HUB_USER and
 CARS_HUB_PASSWORD. It is applied here, on the server, as HTTP Basic
@@ -62,7 +62,7 @@ GAPS = {
 # HOSTS A HUB REDIRECTS TO THAT MAY RECEIVE THE LOGIN, per state. Anything
 # else a redirect points at is refused. Kansas: ks.carsprogram.org redirects
 # to kscars.kandrive.gov, on KanDrive, the Kansas 511 domain Castle Rock's
-# email lists; Joshua allowed it, for Kansas only (2026-11-07).
+# email lists; it was allowed, for Kansas only (2026-11-07).
 TRUSTED_REDIRECTS = {"KS": ("kscars.kandrive.gov",)}
 
 # The index page's link to the FEU-g feed, and to camera feeds (listed in

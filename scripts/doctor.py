@@ -198,7 +198,7 @@ def check_environment() -> int:
         return problems + 1
 
     # Presence only. Never print a credential, not even truncated: this output
-    # is exactly the sort of thing that gets pasted into a chat or an issue.
+    # is exactly the sort of thing that gets pasted into a message or an issue.
     wanted = ("OPENSKY_CLIENT_ID", "OPENSKY_CLIENT_SECRET",
               "CDSE_USERNAME", "CDSE_PASSWORD", "AISSTREAM_API_KEY")
     have = {k for k in wanted if os.getenv(k)}

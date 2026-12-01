@@ -221,7 +221,7 @@ class Ingester:
     def poll_once(self) -> int:
         fetched_at = datetime.now(timezone.utc).replace(microsecond=0)
         r = httpx.get(self.url, timeout=30,
-                      headers={"User-Agent": "ANGELS/0.1 (capstone research; "
+                      headers={"User-Agent": "ANGELS/0.1 (research; "
                                              "non-commercial)"})
         r.raise_for_status()
         doc = r.json()

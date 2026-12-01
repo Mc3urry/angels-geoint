@@ -344,7 +344,7 @@ Fixing an instrument does not retract the readings it took.
 ### M. An error message that is true, and an inference from it that is not
 
 `HTTP 500` from BOEM was recorded as "the service is down", written into
-FINDINGS, into a commit message, and said twice in conversation as "almost
+FINDINGS, into a commit message, and repeated twice in discussion as "almost
 certainly transient". One request settled it: `returnCountOnly=true` answers
 `{"count":5746}` instantly. The server was fine. The request was asking for
 every national polyline with geometry in one call, and ArcGIS answered 500
@@ -380,7 +380,7 @@ archive a week") and called "the largest loss in the project". On
 message was true. Name lookup is the first network step a request takes, so
 it is the first to fail on a machine with no network at all. The cause
 was that the collecting machine is a laptop that commutes. It runs out of
-battery, or sits in a bag in a car between work, school and home. Joshua said
+battery, or sits in a bag between places. Its owner said
 so in one sentence. The code had it right: it records the error class and
 writes `NOT INFERRED`. The prose around it did not, for four weeks, and
 rule 9 was written for exactly this. Sighting 49.
@@ -492,7 +492,7 @@ written up, fixed — name the file to the second, refuse to overwrite — and
 tested. The edit was sent to the machine, the connection dropped mid-write,
 and the next action assumed it had arrived. Three runs that afternoon wrote
 one filename. The file on disk held **one** endpoint of the thirteen probed;
-two runs' worth of results survived only in a chat transcript.
+two runs' worth of results survived only in a session log.
 
 Two faults, needing two different fixes, and separating them is the point.
 The script's default output path was unsafe — identified and fixed. And a
@@ -501,7 +501,7 @@ stale *premise* rather than a stale conclusion. L leaves a belief about a
 result out of date; T leaves a belief about the code out of date, and
 everything the code does afterwards inherits it.
 
-Nothing of value was lost, because a transcript happened to exist. That is
+Nothing of value was lost, because a session log happened to exist. That is
 luck, and it is recorded as luck rather than as a mitigating design.
 
 ### U. A correct number under the wrong name
@@ -744,7 +744,7 @@ indefinitely, and nothing will complain.
 ### Z. An instruction verified where it was composed, transformed where it ran
 
 The commit messages in this repository are the lab notebook -- that is a
-deliberate choice recorded in DECISIONS.md, and it is why they are long. They
+deliberate choice, and it is why they are long. They
 are produced by a hand-over convention: a PowerShell block is composed in one
 environment and run in another.
 
@@ -755,8 +755,8 @@ that row of `git log --oneline` is now unreadable.
 
 Every claim in that message was verified. What was not verified was the
 message *as the target shell would render it*, and the artefact that matters
-is never the one composed -- it is the one that lands. The author reasoned
-about quoting from a shell he was not running and does not have.
+is never the one composed -- it is the one that lands. The quoting was
+reasoned about in a shell other than the one that ran it.
 
 The near miss is the instructive part. The same convention produced every
 earlier commit here, and `git log --oneline -12` shows eleven clean subjects
@@ -777,7 +777,7 @@ the record than the long line it would remove. The line stays. This section
 is the reason, which is the trade the whole document argues for.
 
 **A SECOND INSTANCE, 2026-10-26, one layer down: the transfer itself.** New
-files reach the working tree from the agent's environment by a copy tool that
+files reach the working tree from a second environment by a copy step that
 answers with the paths it wrote. A test file was corrected and copied again
 to the same path. The tool answered `written`, and the file that landed was
 the version from before the correction. The tool reported the write, and
@@ -842,29 +842,12 @@ now means *no sidecar at all* rather than *no content digest in the sidecar*,
 and a sidecar whose body has vanished gets a third name of its own: seen
 before, unable to prove what we held.
 
-**A SECOND INSTANCE, 2026-10-06, and it was found by accident.** Checking
-whether a stale copy of this project in the user's Obsidian vault held
-anything the repository did not, the listing showed `Project_Files/.env`:
-four live credentials, including a password, copied there on 2026-09-18 and
-sitting in a OneDrive-synced folder that the workspace changelog describes as
-**shared between agents**.
-
-`.gitignore` excludes `.env` from the repository, and it did its job perfectly
-for the whole period. **Nothing guarded the copy.** The hazard was never the
-repository; it was that a copy made for a different purpose carried a file the
-repository had been carefully taught to refuse, out through a boundary nobody
-had modelled as a boundary.
-
-X said a guard is aimed from where the hazard arrives rather than from where
-the author is looking. This is the same sentence with "surface" replaced by
-"location". A file excluded from one container is not excluded from the world,
-and `cp -r` does not read `.gitignore`.
-
-The repair is not a better ignore rule. It is that a copy of a project is
-made from **what the project tracks** -- which is a list the project already
-maintains and can be read straight out of `.git/index` -- rather than from
-what happens to be in the directory. That is how the 2026-10-06 sync was done,
-and it is why that sync could not have carried the file.
+**A SECOND INSTANCE, 2026-10-06.** A copy of this project kept outside the
+repository, made for another purpose, held `.env`: four live credentials.
+`.gitignore` guarded the repository perfectly and nothing guarded the copy,
+because `cp -r` does not read `.gitignore`. A copy of the project is now made
+from **what the project tracks**, read from `.git/index`, never from what
+happens to be in the directory.
 
 **A THIRD INSTANCE, 2026-10-24, in the function written to report the
 finding.** `decorative_update_date` names feeds whose envelope keeps moving

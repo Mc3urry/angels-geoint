@@ -1,6 +1,6 @@
 // Context layers: satellites and ALPR camera locations. Earthquakes,
-// wildfire perimeters and weather radar were removed on 2026-10-28, at
-// Joshua's request.
+// wildfire perimeters and weather radar were removed on 2026-10-28, on
+// request.
 //
 // CONTEXT, NOT EVIDENCE. They orient the eye, as in God's Eye View, and no
 // ANGELS analysis reads any of them. They come from this project's API

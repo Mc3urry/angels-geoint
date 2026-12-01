@@ -144,7 +144,7 @@ def stability(first: dict) -> None:
     within-reader agreement is reporting half of its own reliability.
     """
     # Sorted by ROUND, not by filename. Plain sorted() puts
-    # labels-review-joshua-02.jsonl before labels-review-joshua.jsonl,
+    # labels-review-reader-02.jsonl before labels-review-reader.jsonl,
     # because '-' sorts before '.', and the first version of this printed
     # round 2 -> round 1 and reported the change with the sign reversed --
     # a report confidently wrong about which way things went, inside the
