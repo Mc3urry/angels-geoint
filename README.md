@@ -62,7 +62,7 @@ what was **observed** without consent, and whether the gap between them
 grows at a governance boundary, beyond what a boundary dropped in the
 wrong place would produce.
 
-| | 🌊 Sea | ✈️ Air | 🛣️ Land |
+| | Sea | Air | Land |
 |---|---|---|---|
 | **Self-declaration** | AIS position reports | ADS-B position reports | WZDx work zones, declared by the state agency |
 | **Independent observation** | Sentinel-1 SAR, 12 passes, 2024 | MLAT and Mode S (adsb.fi) | transit vehicle speeds, 38 border feeds |
@@ -92,7 +92,7 @@ says which of its choices came after a first look.
 
 ## The answer
 
-### 🌊 Sea: Sentinel-1 against AIS
+### Sea: Sentinel-1 against AIS
 
 **No. And the control is what makes that a measurement rather than a shrug.**
 
@@ -191,7 +191,7 @@ poor and is a first-class limitation** — see
 
 ## The air domain, and why its null is worth more
 
-> ✈️ **Refuted at 8 days and again at 33.** The 33-day difference is negative, so the first clause of the decision rule decides it.
+> **Refuted at 8 days and again at 33.** The 33-day difference is negative, so the first clause of the decision rule decides it.
 
 Sea has both halves: AIS self-reports, Sentinel-1 observes without consent.
 Land has both too, in its own way (see below). **Air was recorded for a week as
@@ -295,7 +295,7 @@ re-running over a longer window answers a different question.
 
 ## Land: whether agencies declare their disruption
 
-> 🛣️ **Refuted, run once on 2026-11-30.** The difference in differences is +0.011, and 370 of 401 displaced boundaries match or beat it.
+> **Refuted, run once on 2026-11-30.** The difference in differences is +0.011, and 370 of 401 displaced boundaries match or beat it.
 
 On land, the party that cooperates or does not is the **agency**, and its
 declaration is where it says the road is disrupted: WZDx work-zone feeds,
